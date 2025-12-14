@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  /* Gold - Primary accent */
+  --color-primary-50: #fefce8;
+  --color-primary-100: #fef9c3;
+  --color-primary-200: #fef08a;
+  --color-primary-300: #fde047;
+  --color-primary-400: #facc15;
+  --color-primary-500: #eab308;
+  --color-primary-600: #ca8a04;
+  --color-primary-700: #a16207;
+  --color-primary-800: #854d0e;
+  --color-primary-900: #713f12;
+  
+  /* Charcoal/Black - Secondary */
+  --color-secondary-50: #fafafa;
+  --color-secondary-100: #f4f4f5;
+  --color-secondary-200: #e4e4e7;
+  --color-secondary-300: #d4d4d8;
+  --color-secondary-400: #a1a1aa;
+  --color-secondary-500: #71717a;
+  --color-secondary-600: #52525b;
+  --color-secondary-700: #3f3f46;
+  --color-secondary-800: #27272a;
+  --color-secondary-900: #18181b;
+  
+  /* Deep Burgundy - Accent */
+  --color-accent-50: #fdf2f4;
+  --color-accent-100: #fce7ea;
+  --color-accent-200: #f9d0d9;
+  --color-accent-300: #f4a9b8;
+  --color-accent-400: #ec7691;
+  --color-accent-500: #dc4b6c;
+  --color-accent-600: #c62a52;
+  --color-accent-700: #a62145;
+  --color-accent-800: #8b1e3d;
+  --color-accent-900: #722038;
+  
+  /* Warm Cream - Background tones */
+  --color-cream-50: #fefdfb;
+  --color-cream-100: #fdf9f3;
+  --color-cream-200: #faf3e8;
+  --color-cream-300: #f5e6d3;
+  --color-cream-400: #e8d4b8;
+  --color-cream-500: #d4bc9a;
+  --color-cream-600: #b89b70;
+  --color-cream-700: #9a7d55;
+  --color-cream-800: #7d6444;
+  --color-cream-900: #655239;
+  
+  /* Dark sidebar - Rich black */
+  --color-sidebar: #0c0c0c;
+}
+
+@layer base {
+  body {
+    @apply bg-cream-100 text-secondary-900 antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-secondary-900 font-semibold py-2 px-4 rounded-lg transition-colors duration-200 shadow-sm;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary-800 hover:bg-secondary-900 text-cream-100 font-semibold py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .btn-accent {
+    @apply bg-accent-700 hover:bg-accent-800 text-cream-100 font-semibold py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-primary-500 text-primary-700 hover:bg-primary-500 hover:text-secondary-900 font-semibold py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .card {
+    @apply bg-cream-50 rounded-xl shadow-sm border border-cream-300 p-6;
+  }
+  
+  .input {
+    @apply w-full px-4 py-2 bg-cream-50 border border-cream-400 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all duration-200;
+  }
+  
+  .label {
+    @apply block text-sm font-medium text-secondary-700 mb-1;
+  }
+  
+  .gradient-bg {
+    @apply bg-gradient-to-r from-secondary-900 to-accent-800;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 to-accent-600 bg-clip-text text-transparent;
+  }
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
